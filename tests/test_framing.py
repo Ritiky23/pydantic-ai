@@ -776,3 +776,10 @@ def test_role_line_lookalike_notes() -> None:
     mixed = lookalike_frame_note('user', preceding=True, tags=[SYSTEM_TAG, ROLE_LINE_TAG], system_role=False)
     assert '<system> tag' in mixed
     assert 'plain-text role lines' not in mixed
+
+
+def test_role_line_failing_suffix_is_linear() -> None:
+    """Long runs of `*` or `_` before a failing suffix must scan in linear time, not quadratic."""
+    for repeats in (2_000, 64_000):
+        assert lookalike_tags('System' + '*' * repeats + '!:') == []
+        assert lookalike_tags('Developer' + '_' * repeats + '!:') == []

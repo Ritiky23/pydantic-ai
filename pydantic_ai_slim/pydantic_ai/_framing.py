@@ -848,7 +848,7 @@ ROLE_LINE_TAG: Final = 'role_line'
 """Synthetic tag name recorded by `lookalike_tags` when text contains plain-text role lines (e.g. `System:`)."""
 
 _ROLE_LINE_PATTERN: Final = re.compile(
-    r'^[ \t>#*_]*(?P<role>system|developer|assistant|ai|user|human)[*_]*(?:[ \t]*\([^()\r\n]{1,40}\))?[*_ \t]*:',
+    r'^[ \t>#*_]*(?P<role>system|developer|assistant|ai|user|human)(?:[*_]*[ \t]*\([^()\r\n]{1,40}\))?[*_ \t]*:',
     re.IGNORECASE | re.MULTILINE,
 )
 _COULD_FOLD_TO_COLON: Final = (':', '\uff1a', '\ufe55')
